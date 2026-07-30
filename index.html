@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koushik Yellumahanty — Mechanical Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blueprint: #0E2A43;
+    --blueprint-deep: #0A1E32;
+    --line: rgba(157, 197, 232, 0.28);
+    --line-strong: rgba(157, 197, 232, 0.55);
+    --cyan: #8FC1E8;
+    --paper: #F3EEE2;
+    --paper-dim: #E8E1D0;
+    --ink: #1B2430;
+    --ink-soft: #4A5568;
+    --brass: #B08D57;
+    --brass-light: #D9BE8F;
+    --white: #EAF2FA;
+    --display: 'Big Shoulders Display', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+  body{
+    margin:0;
+    background: var(--blueprint);
+    color: var(--white);
+    font-family: var(--body);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; }
+
+  .corner-marks{ position:fixed; inset:14px; pointer-events:none; z-index:5; }
+  .corner-marks span{ position:absolute; width:22px; height:22px; border-color: var(--line-strong); }
+  .corner-marks .tl{ top:0; left:0; border-top:2px solid var(--line-strong); border-left:2px solid var(--line-strong); }
+  .corner-marks .tr{ top:0; right:0; border-top:2px solid var(--line-strong); border-right:2px solid var(--line-strong); }
+  .corner-marks .bl{ bottom:0; left:0; border-bottom:2px solid var(--line-strong); border-left:2px solid var(--line-strong); }
+  .corner-marks .br{ bottom:0; right:0; border-bottom:2px solid var(--line-strong); border-right:2px solid var(--line-strong); }
+
+  nav{
+    position: sticky; top:0; z-index: 20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 32px;
+    background: rgba(10,30,50,0.82);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .nav-id{ font-family: var(--mono); font-size:13px; letter-spacing:0.08em; color: var(--cyan); }
+  .nav-links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; font-family:var(--mono); font-size:13px; letter-spacing:0.05em; }
+  .nav-links a{ text-decoration:none; color: var(--white); opacity:0.8; transition: opacity .15s; }
+  .nav-links a:hover{ opacity:1; color: var(--brass-light); }
+  @media (max-width: 720px){ .nav-links{ display:none; } }
+
+  section{ padding: 90px 32px; max-width: 1100px; margin: 0 auto; }
+
+  /* HERO / TITLE BLOCK */
+  .hero{ padding-top: 70px; padding-bottom: 60px; }
+  .hero-grid{ display:grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items:end; }
+  @media (max-width: 800px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  .eyebrow{ font-family: var(--mono); font-size: 13px; letter-spacing: 0.15em; color: var(--cyan); text-transform: uppercase; margin-bottom: 18px; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before{ content:""; width:28px; height:1px; background: var(--cyan); }
+
+  h1.name{
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.92;
+    margin: 0 0 14px 0;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .role-line{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(20px, 2.4vw, 28px);
+    color: var(--brass-light);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 22px 0;
+  }
+  .hero-desc{ max-width: 54ch; color: var(--white); opacity: 0.86; font-size: 16px; }
+
+  .title-block{
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--brass);
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .title-block .tb-row{ display:grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--paper-dim); }
+  .title-block .tb-cell{ padding: 10px 14px; border-right: 1px solid var(--paper-dim); }
+  .title-block .tb-cell:last-child{ border-right:none; }
+  .title-block .tb-label{ display:block; font-size:9.5px; letter-spacing:0.1em; color: var(--ink-soft); text-transform:uppercase; margin-bottom:3px; }
+  .title-block .tb-full{ grid-template-columns: 1fr; }
+  .title-block .tb-full .tb-cell{ border-right:none; }
+  .title-block .tb-row:last-child{ border-bottom:none; }
+  .title-block-header{ background: var(--brass); color: var(--blueprint-deep); font-weight:700; padding: 8px 14px; letter-spacing:0.1em; font-size: 11px; text-transform:uppercase; }
+
+  .contact-row{ display:flex; flex-wrap:wrap; gap: 18px; margin-top: 26px; font-family: var(--mono); font-size: 13px; }
+  .contact-row a{ text-decoration:none; border-bottom: 1px solid var(--line-strong); padding-bottom:2px; opacity:0.9; }
+  .contact-row a:hover{ color: var(--brass-light); border-color: var(--brass-light); }
+
+  /* DIMENSION DIVIDER */
+  .dim-divider{ display:flex; align-items:center; gap:10px; margin: 0 0 40px 0; }
+  .dim-divider .tick{ width:1px; height:10px; background: var(--line-strong); }
+  .dim-divider .line{ flex:1; height:1px; background: var(--line-strong); }
+  .dim-divider .label{ font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; white-space:nowrap; }
+
+  h2.section-title{
+    font-family: var(--display);
+    font-size: clamp(30px, 4vw, 46px);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: var(--white);
+  }
+  .section-sub{ font-family: var(--mono); font-size: 13px; color: var(--cyan); opacity:0.85; margin-bottom: 34px; }
+
+  /* SUMMARY */
+  .summary-text{ font-size: 17px; max-width: 78ch; opacity: 0.92; }
+
+  /* EXPERIENCE — revision table */
+  .rev-table{ border: 1px solid var(--line-strong); }
+  .rev-row{
+    display:grid;
+    grid-template-columns: 130px 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .rev-row:last-child{ border-bottom:none; }
+  .rev-date{
+    font-family: var(--mono); font-size: 12.5px; color: var(--cyan);
+    padding: 22px 16px; border-right: 1px solid var(--line);
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .rev-content{ padding: 22px 24px; }
+  .rev-title{ font-family: var(--display); font-size: 22px; font-weight:700; color: var(--white); text-transform:uppercase; margin: 0 0 2px 0; }
+  .rev-org{ font-family: var(--mono); font-size: 12.5px; color: var(--brass-light); margin-bottom: 12px; }
+  .rev-content ul{ margin: 0; padding-left: 18px; }
+  .rev-content li{ margin-bottom: 8px; opacity: 0.9; font-size: 15px; }
+  @media (max-width: 640px){ .rev-row{ grid-template-columns: 1fr; } .rev-date{ border-right:none; border-bottom:1px solid var(--line); flex-direction:row; gap:10px; } }
+
+  /* PROJECT SHEETS */
+  .sheet-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  @media (max-width: 800px){ .sheet-grid{ grid-template-columns: 1fr; } }
+
+  .sheet{
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--brass);
+    display:flex; flex-direction:column;
+  }
+  .sheet-body{ padding: 22px 22px 6px 22px; flex:1; }
+  .sheet-tag{ font-family: var(--mono); font-size: 10.5px; letter-spacing:0.1em; color: var(--brass); text-transform:uppercase; margin-bottom:8px; }
+  .sheet h3{ font-family: var(--display); font-size: 24px; text-transform: uppercase; margin: 0 0 10px 0; line-height:1.05; }
+  .sheet p{ font-size: 14.5px; color: var(--ink-soft); margin: 0 0 14px 0; }
+  .sheet-skills{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 16px; }
+  .chip{ font-family: var(--mono); font-size: 10.5px; background: var(--paper-dim); border: 1px solid var(--brass); color: var(--ink); padding: 3px 8px; }
+
+  .sheet-footer{
+    display:grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--brass);
+    font-family: var(--mono); font-size: 10px; text-transform:uppercase;
+  }
+  .sheet-footer div{ padding: 8px 10px; border-right: 1px solid var(--paper-dim); }
+  .sheet-footer div:last-child{ border-right:none; }
+  .sheet-footer span{ display:block; color: var(--ink-soft); font-size:8.5px; margin-bottom:2px; }
+  @media (max-width: 480px){ .sheet-footer{ grid-template-columns: repeat(2, 1fr); } }
+
+  details.more{ margin: 0 0 16px 0; }
+  details.more summary{ font-family: var(--mono); font-size: 12px; color: var(--brass); cursor:pointer; letter-spacing:0.05em; text-transform:uppercase; list-style:none; }
+  details.more summary::-webkit-details-marker{ display:none; }
+  details.more summary::before{ content:"+ "; }
+  details.more[open] summary::before{ content:"– "; }
+  details.more .more-content{ padding-top: 10px; font-size: 14px; color: var(--ink); }
+  details.more .more-content ul{ padding-left: 18px; margin: 8px 0; }
+  details.more .more-content li{ margin-bottom:6px; }
+
+  /* SKILLS — BOM TABLE */
+  .bom{ width:100%; border-collapse: collapse; font-size: 14px; }
+  .bom caption{ text-align:left; font-family: var(--mono); font-size: 12px; color: var(--cyan); margin-bottom: 14px; letter-spacing: 0.08em; }
+  .bom thead th{
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--cyan); text-align:left; padding: 10px 14px; border-bottom: 1px solid var(--line-strong);
+  }
+  .bom tbody td{ padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .bom tbody tr:nth-child(odd){ background: rgba(255,255,255,0.02); }
+  .bom .item-no{ font-family: var(--mono); color: var(--brass-light); width: 60px; }
+  .bom .cat{ font-family: var(--mono); font-size: 12px; color: var(--cyan); width: 190px; text-transform:uppercase; letter-spacing:0.04em; }
+
+  /* EDUCATION */
+  .edu-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 700px){ .edu-grid{ grid-template-columns: 1fr; } }
+  .edu-card{ border: 1px solid var(--line-strong); padding: 22px 24px; }
+  .edu-degree{ font-family: var(--display); font-size: 22px; text-transform:uppercase; margin:0 0 4px 0; }
+  .edu-school{ font-family: var(--mono); font-size: 13px; color: var(--brass-light); margin-bottom: 10px; }
+  .edu-meta{ font-family: var(--mono); font-size: 12px; color: var(--cyan); margin-bottom: 12px; }
+  .edu-course{ font-size: 13.5px; opacity: 0.85; }
+
+  footer{
+    border-top: 1px solid var(--line-strong);
+    padding: 50px 32px 40px 32px;
+    text-align:center;
+  }
+  .footer-block{ display:inline-block; background: var(--paper); color: var(--ink); padding: 18px 30px; border: 1px solid var(--brass); font-family: var(--mono); font-size: 12.5px; }
+  .footer-note{ margin-top: 18px; font-family: var(--mono); font-size: 11.5px; color: var(--cyan); opacity: 0.7; }
+</style>
+</head>
+<body>
+
+<div class="corner-marks">
+  <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+</div>
+
+<nav>
+  <div class="nav-id">KY // SHEET 01</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Mechanical Design Engineer</div>
+      <h1 class="name">Koushik<br>Yellumahanty</h1>
+      <p class="role-line">CAD // GD&amp;T // Aerospace Hardware</p>
+      <p class="hero-desc">Mechanical engineer designing flight and ground hardware — from CubeSat mounting systems to eVTOL assemblies to Formula-style aero mechanisms — with a hands-on foundation in GD&amp;T, tolerance analysis, FEA, and nondestructive inspection.</p>
+      <div class="contact-row">
+        <a href="mailto:yellumahantykoushik@gmail.com">yellumahantykoushik@gmail.com</a>
+        <a href="tel:+14084217890">(408) 421-7890</a>
+        <a href="http://www.linkedin.com/in/koushik-yellumahanty" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="title-block">
+      <div class="title-block-header">Title Block</div>
+      <div class="tb-row">
+        <div class="tb-cell"><span class="tb-label">Drawn By</span>K. Yellumahanty</div>
+        <div class="tb-cell"><span class="tb-label">Location</span>San Jose, CA</div>
+      </div>
+      <div class="tb-row">
+        <div class="tb-cell"><span class="tb-label">Discipline</span>Mechanical</div>
+        <div class="tb-cell"><span class="tb-label">Rev</span>2026.07</div>
+      </div>
+      <div class="tb-row">
+        <div class="tb-cell"><span class="tb-label">Degree</span>M.S. ME — 3.9 GPA</div>
+        <div class="tb-cell"><span class="tb-label">Institution</span>Arizona State Univ.</div>
+      </div>
+      <div class="tb-row tb-full">
+        <div class="tb-cell"><span class="tb-label">Core Tools</span>SolidWorks · Creo · CATIA · ANSYS · MATLAB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="dim-divider"><span class="tick"></span><span class="line"></span><span class="label">01 — Professional Experience</span><span class="line"></span><span class="tick"></span></div>
+  <h2 class="section-title">Experience</h2>
+  <p class="section-sub">Hardware roles across eVTOL, military avionics, and spaceflight programs</p>
+
+  <div class="rev-table">
+    <div class="rev-row">
+      <div class="rev-date">MAY 2026<br>— PRESENT</div>
+      <div class="rev-content">
+        <h3 class="rev-title">Mechanical Engineering Intern</h3>
+        <div class="rev-org">Alef Aeronautics · San Jose, CA</div>
+        <ul>
+          <li>Model and draw precision mechanical assemblies, mechanisms, and structural hardware for a next-generation eVTOL aircraft in SolidWorks, producing production-ready CAD models and GD&amp;T-compliant drawings to ASME Y14.5 standards.</li>
+          <li>Build and iterate functional prototypes using CNC machining, 3D printing, and rapid fabrication techniques in a fast-paced startup environment, resolving fit and manufacturability issues.</li>
+          <li>Partner with electrical, systems, manufacturing, and supplier teams to release engineering drawings and complete tolerance stack-up analyses supporting hardware integration.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rev-row">
+      <div class="rev-date">JAN 2024<br>— DEC 2024</div>
+      <div class="rev-content">
+        <h3 class="rev-title">Avionics Integration &amp; Mount Assembly Engineer</h3>
+        <div class="rev-org">Boeing · Mesa, AZ</div>
+        <ul>
+          <li>Designed avionics mounting assemblies and structural support hardware for the AH-64 Apache in SolidWorks and Creo to secure sensitive electronics under dynamic flight loads, delivering flight-ready designs two weeks ahead of schedule.</li>
+          <li>Ran structural FEA in ANSYS across MIL-STD static and dynamic load cases, evaluating stress concentrations at fastener interfaces and completing tolerance stack-up analyses to eliminate late-stage design iterations.</li>
+          <li>Participated in formal design reviews with Boeing engineers and built/tested prototype hardware with manufacturing engineers and machinists to transition designs into production.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rev-row">
+      <div class="rev-date">AUG 2023<br>— MAY 2024</div>
+      <div class="rev-content">
+        <h3 class="rev-title">CubeSat Design Analyst</h3>
+        <div class="rev-org">NASA Ames · TechEd Sat</div>
+        <ul>
+          <li>Led mechanical design of a 1U CubeSat ADCS mounting assembly for a reaction wheel and magnetorquer, optimizing geometry within the 1U envelope while meeting mass, volume, and launch survivability constraints.</li>
+          <li>Ran iterative FEA (static launch loads, modal response, nonlinear fastener contact) and thermal analysis, plus hands-on vibration and thermal-chamber testing to validate hardware against launch environments.</li>
+          <li>Authored verification documentation and supported mission design reviews, ensuring traceability between requirements, analysis, and final geometry per CubeSat Design Specification.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="dim-divider"><span class="tick"></span><span class="line"></span><span class="label">02 — Featured Projects</span><span class="line"></span><span class="tick"></span></div>
+  <h2 class="section-title">Project Sheets</h2>
+  <p class="section-sub">Independent research and design work, spanning structures, signal analysis, and sensing systems</p>
+
+  <div class="sheet-grid">
+
+    <div class="sheet">
+      <div class="sheet-body">
+        <div class="sheet-tag">Independent Project · In Progress</div>
+        <h3>Active DRS System</h3>
+        <p>Designing an active Formula 1-style Drag Reduction System with custom linkage mechanisms and actuation hardware in SolidWorks, managing the full engineering lifecycle from concept through manufacturable design using DFM principles.</p>
+        <details class="more">
+          <summary>Expand detail</summary>
+          <div class="more-content">
+            <ul>
+              <li>Validating structural integrity of wing mounts and actuation hardware under racing loads through FEA.</li>
+              <li>Using CFD in ANSYS Fluent to optimize drag and downforce across operating conditions.</li>
+            </ul>
+          </div>
+        </details>
+        <div class="sheet-skills">
+          <span class="chip">SolidWorks</span><span class="chip">ANSYS Fluent</span><span class="chip">FEA</span><span class="chip">DFM</span>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <div><span>Sheet</span>03/08</div>
+        <div><span>Scale</span>1:1</div>
+        <div><span>Rev</span>C</div>
+        <div><span>Date</span>2025–Present</div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-body">
+        <div class="sheet-tag">Academic Design Project · 2022</div>
+        <h3>ARES UAV Drone</h3>
+        <p>Designed the primary airframe chassis and payload arm-loading mechanism for an autonomous UAV in SolidWorks, using lightweight truss structures optimized through structural, thermal, and vibration analyses.</p>
+        <details class="more">
+          <summary>Expand detail</summary>
+          <div class="more-content">
+            <ul>
+              <li>Evaluated trade studies and subsystem options to improve weight, stiffness, and manufacturability.</li>
+              <li>Supported systems engineering activities through MBSE and N-2 diagrams.</li>
+            </ul>
+          </div>
+        </details>
+        <div class="sheet-skills">
+          <span class="chip">SolidWorks</span><span class="chip">MBSE</span><span class="chip">Truss Design</span>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <div><span>Sheet</span>04/08</div>
+        <div><span>Scale</span>1:2</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>Feb–Jun 2022</div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-body">
+        <div class="sheet-tag">NDT Research · ASU</div>
+        <h3>CIVA Immersion Inspection</h3>
+        <p>Simulated beam propagation and immersion/angle-beam ultrasonic inspections in CIVA to characterize reflector detectability and optimize transducer positioning for shear wave inspections.</p>
+        <details class="more">
+          <summary>Expand detail</summary>
+          <div class="more-content">
+            <ul>
+              <li>Identified depth of maximum amplitude (33.74 mm) and evaluated 45°/60°/70° angle-beam configurations.</li>
+              <li>Quantified a 2.43 side-drilled-hole-to-back-wall amplitude ratio from 5 MHz immersion testing, reported in dB and linear scales.</li>
+            </ul>
+          </div>
+        </details>
+        <div class="sheet-skills">
+          <span class="chip">CIVA</span><span class="chip">Ultrasonic Testing</span><span class="chip">Signal Analysis</span>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <div><span>Sheet</span>05/08</div>
+        <div><span>Scale</span>N/A</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>Aug–Dec 2025</div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-body">
+        <div class="sheet-tag">NDT Research · ASU</div>
+        <h3>NAVSHIP Signal Analysis</h3>
+        <p>Built a MATLAB tool to automate ultrasonic A-scan processing — extracting time-of-flight and amplitude data and generating high-resolution B-scans for five side-drilled holes in steel.</p>
+        <details class="more">
+          <summary>Expand detail</summary>
+          <div class="more-content">
+            <ul>
+              <li>Quantified signal attenuation across a 38.1–63.5 mm depth range (58% → 27% amplitude reduction) to predict flaw-detection sensitivity.</li>
+              <li>Validated simulated vs. experimental wave-velocity models, confirming measurement accuracy within ~1 mm.</li>
+            </ul>
+          </div>
+        </details>
+        <div class="sheet-skills">
+          <span class="chip">MATLAB</span><span class="chip">CIVA</span><span class="chip">Ultrasonic Testing</span>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <div><span>Sheet</span>06/08</div>
+        <div><span>Scale</span>N/A</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>Aug–Dec 2025</div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-body">
+        <div class="sheet-tag">Cross-Disciplinary Project</div>
+        <h3>SoilSENSE</h3>
+        <p>Contributed mechanical packaging and sensor-integration design for a low-cost soil sensing platform supporting Rwandan coffee farmers, ensuring sensor reliability and environmental robustness.</p>
+        <details class="more">
+          <summary>Expand detail</summary>
+          <div class="more-content">
+            <ul>
+              <li>Designed secure sensor mounting and environmental protection against moisture, particulates, and temperature variation in a compact form factor.</li>
+              <li>Coordinated cable routing, strain relief, and thermal considerations with the embedded systems team to protect signal integrity and data quality.</li>
+              <li>Treated mechanical tolerances and sensor placement as first-order factors in sensor bias, drift, and inference reliability.</li>
+            </ul>
+          </div>
+        </details>
+        <div class="sheet-skills">
+          <span class="chip">Sensor Packaging</span><span class="chip">Embedded Integration</span><span class="chip">Prototyping</span>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <div><span>Sheet</span>07/08</div>
+        <div><span>Scale</span>N/A</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>ASU</div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-body">
+        <div class="sheet-tag">Simulation Research</div>
+        <h3>Micro/Nano Supercapacitor Study</h3>
+        <p>Developed physics-based numerical models of micro/nano-scale supercapacitor electrode geometries to quantify how geometric scaling affects electric field intensity, uniformity, and predicted capacitance.</p>
+        <details class="more">
+          <summary>Expand detail</summary>
+          <div class="more-content">
+            <ul>
+              <li>Solved electrostatic field equations under quasi-static assumptions with mesh-refinement studies to ensure convergence near sharp electrode features.</li>
+              <li>Found that increased geometric complexity doesn't guarantee proportional capacitance gains due to field saturation — geometry must balance performance, manufacturability, and reliability.</li>
+            </ul>
+          </div>
+        </details>
+        <div class="sheet-skills">
+          <span class="chip">Electrostatic Modeling</span><span class="chip">Parametric CAD</span><span class="chip">COMSOL</span>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <div><span>Sheet</span>08/08</div>
+        <div><span>Scale</span>N/A</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>ASU</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="dim-divider"><span class="tick"></span><span class="line"></span><span class="label">03 — Bill of Materials</span><span class="line"></span><span class="tick"></span></div>
+  <h2 class="section-title">Skills</h2>
+  <p class="section-sub">Core capabilities, organized like a parts list</p>
+
+  <table class="bom">
+    <caption>BOM — MECHANICAL DESIGN CAPABILITIES</caption>
+    <thead>
+      <tr><th>Item</th><th>Category</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="item-no">001</td><td class="cat">CAD &amp; Design</td><td>SolidWorks, Creo/ProE, CATIA, AutoCAD, Fusion360, Mechanism &amp; Linkage Design, Complex Assembly Design</td></tr>
+      <tr><td class="item-no">002</td><td class="cat">Quality &amp; Compliance</td><td>GD&amp;T (ASME Y14.5), Tolerance Stack-Up Analysis, Engineering Drawing Creation &amp; Review, Nondestructive Testing (NDT), Ultrasonic Testing, CIVA Simulation</td></tr>
+      <tr><td class="item-no">003</td><td class="cat">Analysis &amp; Simulation</td><td>ANSYS (Structural, Modal, Thermal, Maxwell), FEA, CFD (ANSYS Fluent), SolidWorks Simulation, Electrostatic/Numerical Modeling</td></tr>
+      <tr><td class="item-no">004</td><td class="cat">Fabrication &amp; Prototyping</td><td>CNC Machining, 3D Printing, Sheet Metal, Composite Structures, DFM/DFA, Material Selection, Supplier Drawing Packages</td></tr>
+      <tr><td class="item-no">005</td><td class="cat">Systems &amp; Embedded</td><td>MBSE, N-2 Diagrams, Sensor Packaging &amp; Integration, Cross-Disciplinary Systems Design</td></tr>
+      <tr><td class="item-no">006</td><td class="cat">Programming &amp; Tools</td><td>Python, MATLAB, C/C++, Microsoft Office, IBM SPSS, TensorFlow Lite</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="education">
+  <div class="dim-divider"><span class="tick"></span><span class="line"></span><span class="label">04 — Education</span><span class="line"></span><span class="tick"></span></div>
+  <h2 class="section-title">Education</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <h3 class="edu-degree">M.S. Mechanical Engineering</h3>
+      <div class="edu-school">Ira A. Fulton Schools of Engineering, Arizona State University</div>
+      <div class="edu-meta">3.9 GPA · Dec 2025</div>
+      <div class="edu-course">Coursework: Thermo-Fluids, Fluid Dynamics, Space Propulsion &amp; Flight, Heat Transfer, Nondestructive Testing, Micro/Nano Manufacturing</div>
+    </div>
+    <div class="edu-card">
+      <h3 class="edu-degree">B.S. Mechanical Engineering Systems</h3>
+      <div class="edu-school">Arizona State University</div>
+      <div class="edu-meta">3.5 GPA · Dec 2024</div>
+      <div class="edu-course">Foundational coursework in mechanical systems, design, and manufacturing.</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-block">
+    <div style="margin-bottom:6px; letter-spacing:0.1em;">END OF SHEET</div>
+    <div>yellumahantykoushik@gmail.com &nbsp;·&nbsp; (408) 421-7890 &nbsp;·&nbsp; San Jose, CA</div>
+  </div>
+  <div class="footer-note">© 2026 Koushik Yellumahanty — Mechanical Design Portfolio</div>
+</footer>
+
+</body>
+</html>
